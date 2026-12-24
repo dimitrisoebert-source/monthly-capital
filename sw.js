@@ -1,5 +1,5 @@
 // Zorgt dat Monthly Capital+ zonder internet opent. Je gegevens staan hier niet in.
-const C='maandpot-v12',F=['./','./index.html','./manifest.webmanifest','./icon.png'];
+const C='maandpot-v13',F=['./','./index.html','./manifest.webmanifest','./icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('maandpot-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
